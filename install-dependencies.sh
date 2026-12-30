@@ -4,48 +4,48 @@ set -e
 
 apt-get update
 apt-get upgrade --yes
-
 apt-get install --yes \
-    software-properties-common
-add-apt-repository --yes ppa:ondrej/php
+    curl
+
+curl -sSf https://packages.sury.org/php/README.txt | bash
 
 apt-get install --yes --no-install-recommends \
     acl \
     gettext \
     nginx \
-    php8.5-cli \
-    php8.5-fpm \
-    php8.5-apcu \
-    php8.5-curl \
-    php8.5-dom \
-    php8.5-intl \
-    php8.5-mbstring \
-    php8.5-mysql \
-    php8.5-sockets \
-    php8.5-sqlite \
-    php8.5-zip \
-    php8.5-protobuf
+    php8.6-cli \
+    php8.6-fpm \
+    php8.6-apcu \
+    php8.6-curl \
+    php8.6-dom \
+    php8.6-intl \
+    php8.6-mbstring \
+    php8.6-mysql \
+    php8.6-sockets \
+    php8.6-sqlite3 \
+    php8.6-zip \
+    php8.6-protobuf
 
 if [ "$environment" = "development" ]
 then
     apt-get install --yes --no-install-recommends \
-        curl \
         inotify-tools \
         unzip \
-        php8.5-xdebug
+        php8.6-xdebug
 
     curl \
         https://raw.githubusercontent.com/composer/getcomposer.org/76a7060ccb93902cd7576b67264ad91c8a2700e2/web/installer \
         --output installer
 
-    php installer --install-dir=/usr/local/bin --filename=composer --version=2.9.2
+    php installer --install-dir=/usr/local/bin --filename=composer --version=2.11.4
     rm installer
+else
+    apt-get purge --yes \
+        curl
 fi
 
-apt-get purge --yes \
-    software-properties-common
 apt-get autoremove --yes
 apt-get clean
 rm -rf /var/lib/apt/lists/*
 
-ln -s /usr/sbin/php-fpm8.5 /usr/sbin/php-fpm
+ln -s /usr/sbin/php-fpm8.6 /usr/sbin/php-fpm
